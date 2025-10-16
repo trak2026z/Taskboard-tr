@@ -1,0 +1,43 @@
+using Infrastructure;
+using Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddControllers();
+builder.Services.AddOpenApi();
+builder.Services.AddInfrastructure(builder.Configuration);
+
+var app = builder.Build();
+
+ILoggerFactory? loggerFactory = app.Services.GetRequiredService<ILoggerFactory>();
+ILogger logger = loggerFactory.CreateLogger("Startup");
+
+using (var scope = app.Services.CreateScope())
+{
+    logger.LogInformation("Applying migrations...");
+    try
+    {
+        AppDbContext db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        db.Database.Migrate();
+    }
+    catch (Exception ex)
+    {
+        logger.LogError($"Error applying database migrations - {ex}");
+    }
+}
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.MapScalarApiReference();
+}
+
+app.UseHttpsRedirection();
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
