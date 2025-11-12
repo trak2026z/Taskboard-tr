@@ -6,5 +6,6 @@ namespace Application.Common.Interfaces
     {
         Task<User?> GetByEmailAsync(string email);
         Task AddAsync(User user);
+        Task<List<User>> GetUsersAsync(string searchTerm);
     }
 }

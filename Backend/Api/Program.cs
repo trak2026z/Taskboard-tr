@@ -21,7 +21,11 @@ using (var scope = app.Services.CreateScope())
     try
     {
         AppDbContext db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        db.Database.Migrate();
+        await db.Database.MigrateAsync();
+
+        // Seed data
+        var hasher = scope.ServiceProvider.GetRequiredService<Application.Common.Interfaces.IPasswordHasher>();
+        await DataSeeder.SeedAsync(db, hasher, logger);
     }
     catch (Exception ex)
     {

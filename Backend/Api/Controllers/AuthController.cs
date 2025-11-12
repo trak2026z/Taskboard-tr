@@ -16,9 +16,11 @@ namespace Api.Controllers
         }
 
         [HttpPost("register")]
+        [EndpointDescription("Registers a new user and returns an authentication token.")]
+        [ProducesResponseType(typeof(AuthResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> Register([FromBody] RegisterRequest request)
         {
-            // TODO result pattern
             try
             {
                 AuthResponse response = await _authService.RegisterAsync(request);
@@ -31,9 +33,11 @@ namespace Api.Controllers
         }
 
         [HttpPost("login")]
+        [EndpointDescription("Authenticates a user and returns an authentication token.")]
+        [ProducesResponseType(typeof(AuthResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> Login([FromBody] LoginRequest request)
         {
-            // TODO result pattern
             try
             {
                 AuthResponse response = await _authService.LoginAsync(request);

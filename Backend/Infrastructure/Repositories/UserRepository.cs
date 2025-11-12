@@ -24,5 +24,18 @@ namespace Infrastructure.Repositories
         {
             return await _context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Email == email);
         }
+
+        public async Task<List<User>> GetUsersAsync(string searchTerm)
+        {
+            if (string.IsNullOrWhiteSpace(searchTerm))
+                return await _context.Users.AsNoTracking().ToListAsync();
+
+            string term = searchTerm.Trim().ToLower();
+
+            return await _context.Users.AsNoTracking()
+                .Where(u => u.Email.ToLower().Contains(term) || u.Username.ToLower().Contains(term))
+                .Take(20)
+                .ToListAsync();
+        }
     }
 }

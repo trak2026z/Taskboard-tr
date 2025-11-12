@@ -2,8 +2,8 @@
 {
     public class Board
     {
-        public int Id { get; set; }
-        public int OwnerId { get; set; }
+        public Guid Id { get; set; }
+        public Guid OwnerId { get; set; }
         public string Title { get; set; } = null!;
         public string? Description { get; set; }
         public DateTime CreatedAt { get; set; }
@@ -13,5 +13,6 @@
         public ICollection<Column> Columns { get; set; } = new List<Column>();
         public ICollection<Category> Categories { get; set; } = new List<Category>();
         public ICollection<TaskItem> TaskItems { get; set; } = new List<TaskItem>();
+        public ICollection<User> Members { get; set; } = new List<User>();
     }
 }

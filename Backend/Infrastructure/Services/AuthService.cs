@@ -19,7 +19,6 @@ namespace Infrastructure.Services
 
         public async Task<AuthResponse> RegisterAsync(RegisterRequest request)
         {
-            // TODO: change throw exception to result pattern
             User? existingUser = await _userRepository.GetByEmailAsync(request.Email);
             if (existingUser != null)
                 throw new InvalidOperationException("Email is already in use.");
@@ -40,7 +39,6 @@ namespace Infrastructure.Services
 
         public async Task<AuthResponse> LoginAsync(LoginRequest request)
         {
-            // TODO: change throw exception to result pattern
             User? user = await _userRepository.GetByEmailAsync(request.Email);
 
             if (user == null)

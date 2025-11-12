@@ -2,11 +2,11 @@
 {
     public class TaskItem
     {
-        public int Id { get; set; }
-        public int BoardId { get; set; }
-        public int ColumnId { get; set; }
-        public int CreatedById { get; set; }
-        public int? CategoryId { get; set; }
+        public Guid Id { get; set; }
+        public Guid BoardId { get; set; }
+        public Guid ColumnId { get; set; }
+        public Guid CreatedById { get; set; }
+        public Guid? CategoryId { get; set; }
 
         public string Title { get; set; } = null!;
         public string? Description { get; set; }

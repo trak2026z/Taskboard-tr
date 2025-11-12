@@ -2,8 +2,8 @@
 {
     public class Category
     {
-        public int Id { get; set; }
-        public int BoardId { get; set; }
+        public Guid Id { get; set; }
+        public Guid BoardId { get; set; }
         public string Name { get; set; } = null!;
 
         public Board Board { get; set; } = null!;
