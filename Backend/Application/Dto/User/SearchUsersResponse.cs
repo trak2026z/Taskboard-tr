@@ -2,6 +2,6 @@
 {
     public record SearchUsersResponse
     {
-        public List<UserSearchItemDto> Users { get; init; } = new();
+        public List<UserDto> Users { get; init; } = new();
     }
 }

@@ -1,5 +1,4 @@
 ﻿using Application.Common.Interfaces;
-using Application.Features.User;
 using Infrastructure.Identity;
 using Infrastructure.Persistence;
 using Infrastructure.Repositories;
@@ -52,11 +51,10 @@ namespace Infrastructure
             services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 
             services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IBoardRepository, BoardRepository>();
 
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<IPasswordHasher, PasswordHasherService>();
-
-            services.AddTransient<ISearchUsersHandler, SearchUsersHandler>();
 
             return services;
         }

@@ -1,5 +1,7 @@
-﻿using Application.Dto.User;
-using Application.Features.User;
+﻿using Application.Common.Extensions;
+using Application.Common.Interfaces;
+using Application.Dto.User;
+using Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers
@@ -8,21 +10,23 @@ namespace Api.Controllers
     [Route("api/[controller]")]
     public class UserController : Controller
     {
-        private readonly ISearchUsersHandler _searchUsersHandler;
+        private readonly IUserRepository _userRepository;
 
-        public UserController(ISearchUsersHandler searchUsersHandler)
+        public UserController(IUserRepository userRepository)
         {
-            _searchUsersHandler = searchUsersHandler;
+            _userRepository = userRepository;
         }
 
         [HttpGet("search-users")]
         [EndpointDescription("Searches for users by username or email.")]
         [ProducesResponseType(typeof(SearchUsersResponse), StatusCodes.Status200OK)]
-        public async Task<IActionResult> SearchUsers([FromQuery] SearchUsersRequest request)
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        public async Task<ActionResult<UserDto>> SearchUsers([FromQuery] SearchUsersRequest request)
         {
             try
             {
-                return Ok(await _searchUsersHandler.HandleAsync(request));
+                List<User> users = await _userRepository.GetUsersAsync(request.SearchTerm);
+                return Ok(users.Select(u => u.ToDto()));
             }
             catch (Exception ex)
             {

@@ -9,8 +9,5 @@ namespace Application.Dto.Board
 
         [Required]
         public string Description { get; init; } = default!;
-
-        [Required]
-        public Guid OwnerId { get; init; }
     }
 }

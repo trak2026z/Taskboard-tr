@@ -8,8 +8,9 @@ namespace Application.Common.Interfaces
         Task<Board?> GetByIdAsync(Guid id);
         Task<Board> AddAsync(Board board);
         Task<bool> DeleteAsync(Guid boardId);
-        Task<Board?> UpdateAsync(Board board);
+        Task<Board?> UpdateAsync(Guid boardId, string newTitle, string newDescription);
         Task<bool> AddMemberToBoard(Guid boardId, Guid userId);
         Task<bool> RemoveMemberFromBoard(Guid boardId, Guid userId);
+        Task<bool> CheckIfOwner(Guid userId, Guid boardId);
     }
 }
