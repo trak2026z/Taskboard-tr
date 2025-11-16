@@ -23,6 +23,9 @@ namespace Api.Controllers
         }
 
         [HttpGet]
+        [EndpointDescription("Gets all columns for the specified board.")]
+        [ProducesResponseType(typeof(List<ColumnDto>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<List<ColumnDto>>> GetBoardColumns(Guid boardId)
         {
             List<Column> columns = await _columnRepository.GetBoardColumnsAsync(boardId);
@@ -30,6 +33,10 @@ namespace Api.Controllers
         }
 
         [HttpGet("{columnId:guid}")]
+        [EndpointDescription("Gets a column by its identifier.")]
+        [ProducesResponseType(typeof(ColumnDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<ColumnDto>> GetColumnById(Guid columnId)
         {
             Column? column = await _columnRepository.GetColumnByIdAsync(columnId);
@@ -39,6 +46,9 @@ namespace Api.Controllers
         }
 
         [HttpPost]
+        [EndpointDescription("Creates a new column in the specified board.")]
+        [ProducesResponseType(typeof(ColumnDto), StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<ColumnDto>> AddColumn(Guid boardId, [FromBody] AddColumnRequest request)
         {
             bool isOwner = await _boardRepository.CheckIfOwnerAsync(GetUserId(), boardId);
@@ -58,6 +68,10 @@ namespace Api.Controllers
         }
 
         [HttpPut("{columnId:guid}")]
+        [EndpointDescription("Updates an existing column in the specified board.")]
+        [ProducesResponseType(typeof(ColumnDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<ColumnDto>> UpdateColumn(Guid boardId, Guid columnId, [FromBody] UpdateColumnRequest request)
         {
             bool isOwner = await _boardRepository.CheckIfOwnerAsync(GetUserId(), boardId);
@@ -71,6 +85,10 @@ namespace Api.Controllers
         }
 
         [HttpDelete("{columnId:guid}")]
+        [EndpointDescription("Deletes a column from the specified board.")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult> DeleteColumn(Guid boardId, Guid columnId)
         {
             bool isOwner = await _boardRepository.CheckIfOwnerAsync(GetUserId(), boardId);
