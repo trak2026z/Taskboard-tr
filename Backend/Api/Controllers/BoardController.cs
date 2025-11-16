@@ -34,14 +34,14 @@ namespace Api.Controllers
             return Ok(boards.Select(b => b.ToDto()).ToList());
         }
 
-        [HttpGet("{id:guid}")]
+        [HttpGet("{boardId:guid}")]
         [EndpointDescription("Get a board by its unique identifier.")]
         [ProducesResponseType(typeof(BoardDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<BoardDto>> GetById(Guid boardId)
         {
-            bool isOwner = await _boardRepository.CheckIfOwner(GetUserId(), boardId);
+            bool isOwner = await _boardRepository.CheckIfOwnerAsync(GetUserId(), boardId);
             if (!isOwner)
                 return Unauthorized();
 
@@ -79,7 +79,7 @@ namespace Api.Controllers
             return CreatedAtAction(nameof(GetById), new { id = newBoard.Id }, addedBoard.ToDto());
         }
 
-        [HttpPut("{id:guid}")]
+        [HttpPut("{boardId:guid}")]
         [EndpointDescription("Update the title and description of an existing board.")]
         [ProducesResponseType(typeof(BoardDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -88,7 +88,7 @@ namespace Api.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<BoardDto>> Update(Guid boardId, UpdateBoardRequest req)
         {
-            bool isOwner = await _boardRepository.CheckIfOwner(GetUserId(), boardId);
+            bool isOwner = await _boardRepository.CheckIfOwnerAsync(GetUserId(), boardId);
             if (!isOwner)
                 return Unauthorized();
 
@@ -99,14 +99,14 @@ namespace Api.Controllers
             return Ok(updatedBoard.ToDto());
         }
 
-        [HttpDelete("{id:guid}")]
+        [HttpDelete("{boardId:guid}")]
         [EndpointDescription("Delete a board by its unique identifier.")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult> Delete(Guid boardId)
         {
-            bool isOwner = await _boardRepository.CheckIfOwner(GetUserId(), boardId);
+            bool isOwner = await _boardRepository.CheckIfOwnerAsync(GetUserId(), boardId);
             if (!isOwner)
                 return Unauthorized();
 
@@ -125,11 +125,11 @@ namespace Api.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult> AddMember(Guid boardId, Guid userId)
         {
-            bool isOwner = await _boardRepository.CheckIfOwner(GetUserId(), boardId);
+            bool isOwner = await _boardRepository.CheckIfOwnerAsync(GetUserId(), boardId);
             if (!isOwner)
                 return Unauthorized();
 
-            bool success = await _boardRepository.AddMemberToBoard(boardId, userId);
+            bool success = await _boardRepository.AddMemberToBoardAsync(boardId, userId);
 
             if (!success)
                 return NotFound();
@@ -144,11 +144,11 @@ namespace Api.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult> RemoveMember(Guid boardId, Guid userId)
         {
-            bool isOwner = await _boardRepository.CheckIfOwner(GetUserId(), boardId);
+            bool isOwner = await _boardRepository.CheckIfOwnerAsync(GetUserId(), boardId);
             if (!isOwner)
                 return Unauthorized();
 
-            bool success = await _boardRepository.RemoveMemberFromBoard(boardId, userId);
+            bool success = await _boardRepository.RemoveMemberFromBoardAsync(boardId, userId);
 
             if (!success)
                 return NotFound();

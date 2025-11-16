@@ -19,18 +19,12 @@ namespace Infrastructure.Repositories
             await _context.Boards.AddAsync(board);
             await _context.SaveChangesAsync();
 
-            Board? createdBoard = await _context.Boards
-                .Include(b => b.Members)
-                .Include(b => b.Columns)
-                .Include(b => b.Categories)
-                .Include(b => b.TaskItems)
-                .Include(b => b.Owner)
-                .FirstOrDefaultAsync(b => b.Id == board.Id); // load navigation properties
+            Board? createdBoard = await GetByIdAsync(board.Id); // load navigation properties
 
             return createdBoard!;
         }
 
-        public async Task<bool> AddMemberToBoard(Guid boardId, Guid userId)
+        public async Task<bool> AddMemberToBoardAsync(Guid boardId, Guid userId)
         {
             Board? board = await _context.Boards
                 .Include(b => b.Members)
@@ -63,7 +57,6 @@ namespace Infrastructure.Repositories
         public async Task<Board?> GetByIdAsync(Guid id)
         {
             return await _context.Boards
-                .AsNoTracking()
                 .Include(b => b.Members)
                 .Include(b => b.Columns)
                 .Include(b => b.Categories)
@@ -84,7 +77,7 @@ namespace Infrastructure.Repositories
                 .ToListAsync();
         }
 
-        public async Task<bool> RemoveMemberFromBoard(Guid boardId, Guid userId)
+        public async Task<bool> RemoveMemberFromBoardAsync(Guid boardId, Guid userId)
         {
             Board? board = await _context.Boards
                 .Include(b => b.Members)
@@ -103,13 +96,7 @@ namespace Infrastructure.Repositories
 
         public async Task<Board?> UpdateAsync(Guid boardId, string newTitle, string newDescription)
         {
-            Board? existingBoard = await _context.Boards
-                .Include(b => b.Members)
-                .Include(b => b.Columns)
-                .Include(b => b.Categories)
-                .Include(b => b.TaskItems)
-                .Include(b => b.Owner)
-                .FirstOrDefaultAsync(b => b.Id == boardId);
+            Board? existingBoard = await GetByIdAsync(boardId);
 
             if (existingBoard == null)
                 return null;
@@ -126,7 +113,7 @@ namespace Infrastructure.Repositories
             return existingBoard;
         }
 
-        public async Task<bool> CheckIfOwner(Guid userId, Guid boardId)
+        public async Task<bool> CheckIfOwnerAsync(Guid userId, Guid boardId)
         {
             Board? board = await _context.Boards
                 .AsNoTracking()
