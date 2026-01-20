@@ -41,9 +41,9 @@ namespace Api.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<BoardDto>> GetById(Guid boardId)
         {
-            bool isOwner = await _boardRepository.CheckIfOwnerAsync(GetUserId(), boardId);
-            if (!isOwner)
-                return Unauthorized();
+            //bool isOwner = await _boardRepository.CheckIfOwnerAsync(GetUserId(), boardId);
+            //if (!isOwner)
+            //    return Unauthorized();
 
             Board? board = await _boardRepository.GetByIdAsync(boardId);
             if (board == null)
@@ -76,7 +76,7 @@ namespace Api.Controllers
 
             Board addedBoard = await _boardRepository.AddAsync(newBoard);
 
-            return CreatedAtAction(nameof(GetById), new { id = newBoard.Id }, addedBoard.ToDto());
+            return CreatedAtAction(nameof(GetById), new { boardId = newBoard.Id }, addedBoard.ToDto());
         }
 
         [HttpPut("{boardId:guid}")]

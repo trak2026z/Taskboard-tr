@@ -80,6 +80,7 @@ namespace Infrastructure.Repositories
         public async Task<List<TaskItem>> GetColumnTaskItems(Guid columnId)
         {
             List<TaskItem> tasks = await _context.Tasks
+                .AsNoTracking()
                 .Include(t => t.Board)
                 .Include(t => t.Column)
                 .Include(t => t.CreatedBy)

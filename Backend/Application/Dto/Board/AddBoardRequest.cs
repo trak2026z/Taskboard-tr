@@ -7,7 +7,6 @@ namespace Application.Dto.Board
         [Required]
         public string Title { get; init; } = default!;
 
-        [Required]
         public string Description { get; init; } = default!;
     }
 }

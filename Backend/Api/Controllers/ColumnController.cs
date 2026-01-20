@@ -9,7 +9,7 @@ using System.Security.Claims;
 namespace Api.Controllers
 {
     [ApiController]
-    [Route("api/boards/{boardId:guid}/columns")]
+    [Route("api/[controller]")]
     [Authorize]
     public class ColumnController : ControllerBase
     {
@@ -22,7 +22,7 @@ namespace Api.Controllers
             _boardRepository = boardRepository;
         }
 
-        [HttpGet]
+        [HttpGet("board/{boardId:guid}")]
         [EndpointDescription("Gets all columns for the specified board.")]
         [ProducesResponseType(typeof(List<ColumnDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -45,7 +45,7 @@ namespace Api.Controllers
             return Ok(column.ToDto());
         }
 
-        [HttpPost]
+        [HttpPost("board/{boardId:guid}")]
         [EndpointDescription("Creates a new column in the specified board.")]
         [ProducesResponseType(typeof(ColumnDto), StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -72,9 +72,9 @@ namespace Api.Controllers
         [ProducesResponseType(typeof(ColumnDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public async Task<ActionResult<ColumnDto>> UpdateColumn(Guid boardId, Guid columnId, [FromBody] UpdateColumnRequest request)
+        public async Task<ActionResult<ColumnDto>> UpdateColumn(Guid columnId, [FromBody] UpdateColumnRequest request)
         {
-            bool isOwner = await _boardRepository.CheckIfOwnerAsync(GetUserId(), boardId);
+            bool isOwner = await _boardRepository.CheckIfOwnerAsync(GetUserId(), request.BoardId);
             if (!isOwner)
                 return Unauthorized();
 
@@ -89,14 +89,17 @@ namespace Api.Controllers
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public async Task<ActionResult> DeleteColumn(Guid boardId, Guid columnId)
+        public async Task<ActionResult> DeleteColumn(Guid columnId)
         {
-            bool isOwner = await _boardRepository.CheckIfOwnerAsync(GetUserId(), boardId);
-            if (!isOwner)
-                return Unauthorized();
+            Column? column = await _columnRepository.GetColumnByIdAsync(columnId);
+            if (column == null) return NotFound();
+
+            bool isOwner = await _boardRepository.CheckIfOwnerAsync(GetUserId(), column.BoardId);
+            if (!isOwner) return Unauthorized();
 
             bool deleted = await _columnRepository.DeleteAsync(columnId);
             if (!deleted) return NotFound();
+
             return NoContent();
         }
 
