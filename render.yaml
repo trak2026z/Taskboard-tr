@@ -16,7 +16,7 @@ services:
         value: 60
 
   # Frontend Service (Static Site)
-  - type: static
+  - type: web
     name: taskboard-frontend
     runtime: static
     rootDir: frontend
