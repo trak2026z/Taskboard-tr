@@ -1,3 +1,5 @@
+Kanban project to pass a university course
+
 # Generating migrations
 
 In the backend solution directory use:

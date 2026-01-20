@@ -10,6 +10,14 @@ builder.Services.AddOpenApi();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApplication();
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll",
+        builder => builder.AllowAnyOrigin()
+                          .AllowAnyMethod()
+                          .AllowAnyHeader());
+});
+
 var app = builder.Build();
 
 ILoggerFactory? loggerFactory = app.Services.GetRequiredService<ILoggerFactory>();
@@ -39,6 +47,8 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference();
     app.UseHttpsRedirection();
 }
+
+app.UseCors("AllowAll");
 
 // app.UseHttpsRedirection();
 app.UseAuthentication();

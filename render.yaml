@@ -1,0 +1,30 @@
+services:
+  # Backend Service (Web Service)
+  - type: web
+    name: taskboard-backend
+    runtime: docker
+    rootDir: Backend
+    dockerContext: Backend
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__Default
+        value: "Data Source=database.db"
+      - key: JwtSettings__Key
+        generateValue: true
+      - key: JwtSettings__ExpiryMinutes
+        value: 60
+
+  # Frontend Service (Static Site)
+  - type: static
+    name: taskboard-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: build
+    envVars:
+      - key: REACT_APP_API_URL
+        fromService:
+          type: web
+          name: taskboard-backend
+          property: url
