@@ -50,9 +50,15 @@ if (app.Environment.IsDevelopment())
 
 app.UseCors("AllowAll");
 
+// Serve static files (React App)
+app.UseStaticFiles();
+
 // app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+
+// Fallback to React index.html for non-API routes
+app.MapFallbackToFile("index.html");
 
 app.Run();

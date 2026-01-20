@@ -1,10 +1,12 @@
 services:
-  # Backend Service (Web Service)
+  # Monolith Service (Backend + Frontend served together)
   - type: web
-    name: taskboard-backend
+    name: taskboard-app
     runtime: docker
-    rootDir: Backend
-    dockerContext: Backend
+    # Context is root to see both Backend and frontend folders
+    rootDir: .
+    dockerContext: .
+    dockerfilePath: Dockerfile
     envVars:
       - key: ASPNETCORE_ENVIRONMENT
         value: Production
@@ -14,17 +16,3 @@ services:
         generateValue: true
       - key: JwtSettings__ExpiryMinutes
         value: 60
-
-  # Frontend Service (Static Site)
-  - type: web
-    name: taskboard-frontend
-    runtime: static
-    rootDir: frontend
-    buildCommand: npm install && npm run build
-    staticPublishPath: build
-    envVars:
-      - key: REACT_APP_API_URL
-        fromService:
-          type: web
-          name: taskboard-backend
-          property: url
