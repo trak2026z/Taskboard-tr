@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: taskboard_backend
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_URLS=http://+:8080
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__Default=Data Source=/db/database.db
+      - JwtSettings__Key=0c7d835bffe9c30f38be27e7cf0e56cf883ee26fe03f2b0e8c0a3350aef8eb483198119e43c6c4d021bfe0cd5e0517bcbef5ef6839494eb2192d4633c25abd3f
+      - JwtSettings__ExpiryMinutes=60
+    volumes:
+      - ./db_data:/db
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: taskboard_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always

@@ -6,14 +6,12 @@ const TaskModal = ({ task, columnTitle, onClose, onUpdate, onDelete, onAssign, o
     const [description, setDescription] = useState(task.description || '');
     const [dueDate, setDueDate] = useState(task.dueDate ? task.dueDate.substring(0, 10) : '');
     
-    // Derived from task props now
     const assignedIds = task.assignedUsers || [];
 
     const handleSave = async () => {
-        // Prepare update object
         const updateData = {
             title,
-            description: description || null, // Backend accepts null
+            description: description || null, 
             dueDate: dueDate ? new Date(dueDate).toISOString() : null
         };
         
@@ -25,7 +23,7 @@ const TaskModal = ({ task, columnTitle, onClose, onUpdate, onDelete, onAssign, o
         if (userId && !assignedIds.includes(userId)) {
             onAssign(task.id, userId);
         }
-        e.target.value = ""; // Reset select
+        e.target.value = ""; 
     };
 
     return (
@@ -38,7 +36,6 @@ const TaskModal = ({ task, columnTitle, onClose, onUpdate, onDelete, onAssign, o
                             value={title} 
                             onChange={(e) => setTitle(e.target.value)} 
                         />
-                        <div style={styles.subtitle}>W kolumnie <span style={{color: '#007bff'}}>{columnTitle}</span></div>
                     </div>
                     <button onClick={onClose} style={styles.closeButton}>×</button>
                 </div>
@@ -84,7 +81,7 @@ const TaskModal = ({ task, columnTitle, onClose, onUpdate, onDelete, onAssign, o
                             
                             <div style={styles.assignedList}>
                                 {assignedIds.map(uid => {
-                                    const user = userMap ? userMap[uid] : boardMembers.find(m => m.id === uid); // Fallback
+                                    const user = userMap ? userMap[uid] : boardMembers.find(m => m.id === uid); 
                                     return (
                                         <div key={uid} style={styles.assigneePill}>
                                             <span style={styles.assigneeName}>{user ? user.username : 'Unknown'}</span>
@@ -114,7 +111,6 @@ const TaskModal = ({ task, columnTitle, onClose, onUpdate, onDelete, onAssign, o
 };
 
 const styles = {
-    // ... existing properties up to dateInput ...
     overlay: {
         position: 'fixed',
         top: 0,
@@ -219,7 +215,7 @@ const styles = {
         border: '1px solid #ced4da',
         backgroundColor: '#f8f9fa',
         width: '100%',
-        boxSizing: 'border-box', // Fix width
+        boxSizing: 'border-box',
     },
     dateInput: {
         padding: '8px',
@@ -227,7 +223,7 @@ const styles = {
         border: '1px solid #ced4da',
         backgroundColor: '#f8f9fa',
         width: '100%',
-        boxSizing: 'border-box', // Fix width match
+        boxSizing: 'border-box', 
     },
     assignedList: {
         display: 'flex',
@@ -253,7 +249,7 @@ const styles = {
         color: '#868e96',
         fontWeight: 'bold',
         marginLeft: '8px',
-        ':hover': { color: '#dc3545' } // Pseudo-class won't work in inline style directly but ok for now
+        ':hover': { color: '#dc3545' } 
     },
     metaInfo: {
         marginTop: 'auto',

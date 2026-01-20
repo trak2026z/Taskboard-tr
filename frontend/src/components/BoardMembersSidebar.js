@@ -97,7 +97,7 @@ const BoardMembersSidebar = ({ members, owner, onAddMember, onRemoveMember, acti
                         style={{
                             ...styles.memberItem,
                             backgroundColor: activeFilters.includes(owner.id) ? '#e6f7ff' : 'white',
-                            border: activeFilters.includes(owner.id) ? '1px solid #1890ff' : '1px solid transparent', // Use transparent border to avoid jumping
+                            border: activeFilters.includes(owner.id) ? '1px solid #1890ff' : '1px solid transparent', 
                             cursor: onToggleFilter ? 'pointer' : 'default'
                         }}
                         onClick={() => onToggleFilter && onToggleFilter(owner.id)}
@@ -149,8 +149,8 @@ const BoardMembersSidebar = ({ members, owner, onAddMember, onRemoveMember, acti
 const styles = {
     sidebar: {
         width: '280px',
-        backgroundColor: '#ebecf0', // Increased contrast (darker gray)
-        borderRight: '1px solid #c1c7d0', // Darker border
+        backgroundColor: '#ebecf0', 
+        borderRight: '1px solid #c1c7d0',
         display: 'flex',
         flexDirection: 'column',
         padding: '1rem',
@@ -158,7 +158,7 @@ const styles = {
         borderRadius: '8px', 
         marginRight: '1rem',
         flexShrink: 0,
-        maxHeight: '100%', // Limit height to parent
+        maxHeight: '100%', 
     },
     header: {
         marginTop: 0,
@@ -171,7 +171,7 @@ const styles = {
     searchContainer: {
         position: 'relative',
         marginBottom: '1rem',
-        zIndex: 10, // Ensure search dropdown is above list
+        zIndex: 10,
     },
     input: {
         width: '100%',

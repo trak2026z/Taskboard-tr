@@ -317,10 +317,7 @@ const BoardDetailPage = () => {
       });
 
       try {
-          await apiClient.put(`/Task/${taskToMove.id}`, {
-              ...taskToMove,
-              columnId: targetColumnId
-          });
+          await apiClient.post(`/Task/${taskToMove.id}/move/${targetColumnId}`);
       } catch (err) {
           alert("Błąd przenoszenia zadania");
           fetchBoardData();
@@ -657,7 +654,6 @@ const BoardDetailPage = () => {
   );
 };
 
-// Helper component for adding task inline
 const AddTaskForm = ({ onAdd }) => {
     const [isEditing, setIsEditing] = useState(false);
     const [title, setTitle] = useState('');
